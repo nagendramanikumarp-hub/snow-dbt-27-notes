@@ -1,0 +1,376 @@
+1. Display the details of all employees:sql
+SELECT * FROM emp;
+Use code with caution.
+2. Display the department information from department table:sql
+SELECT * FROM dept;
+Use code with caution.
+3. Display the name and job for all the employees:sql
+SELECT ename, job FROM emp;
+Use code with caution.
+4. Display the name and salary for all the employees:sql
+SELECT ename, sal FROM emp;
+Use code with caution.
+5. Display the employee no and total salary for all the employees:sql
+SELECT empno, sal + NVL(comm, 0) AS total_salary FROM emp;
+Use code with caution.
+6. Display the employee name and annual salary for all employees:sql
+SELECT ename, sal * 12 AS annual_salary FROM emp;
+Use code with caution.
+7. Display the names of all the employees who are working in department number 10:sql
+SELECT ename FROM emp WHERE deptno = 10;
+Use code with caution.
+8. Display the names of all the employees who are working as clerks and drawing a salary more than 3000:sql
+SELECT ename FROM emp WHERE job = 'CLERK' AND sal > 3000;
+Use code with caution.
+9. Display the employee number and name who are earning commission: (Note: "comman salary" typically refers to commission in this classic question set)sql
+SELECT empno, ename FROM emp WHERE comm IS NOT NULL AND comm > 0;
+Use code with caution.
+10. Display the employee number and name who do not earn any commission:sql
+SELECT empno, ename FROM emp WHERE comm IS NULL OR comm = 0;
+Use code with caution.
+11. Display the names of employees who are working as clerks, salesman or analyst and drawing a salary more than 3000:sql
+SELECT ename FROM emp WHERE job IN ('CLERK', 'SALESMAN', 'ANALYST') AND sal > 3000;
+Use code with caution.
+12. Display the names of the employees who are working in the company for the past 5 years:sql
+SELECT ename FROM emp WHERE MONTHS_BETWEEN(SYSDATE, hiredate) / 12 > 5;
+Use code with caution.
+13. Display the list of employees who have joined the company before 30-JUN-90 or after 31-DEC-90:sql
+SELECT ename FROM emp WHERE hiredate < '30-JUN-1990' OR hiredate > '31-DEC-1990';
+Use code with caution.
+14. Display current Date:sql
+SELECT SYSDATE FROM dual;
+Use code with caution.
+15. Display the list of all users in your database (use catalog table):sql
+SELECT username FROM all_users;
+Use code with caution.
+16. Display the names of all tables from current user:sql
+SELECT table_name FROM user_tables;
+Use code with caution.
+17. Display the name of the current user:sql
+SELECT USER FROM dual;
+Use code with caution.
+18. Display the names of employees working in department number 10 or 20 or 40 or employees working as CLERKS, SALESMAN or ANALYST:sql
+SELECT ename FROM emp WHERE deptno IN (10, 20, 40) OR job IN ('CLERK', 'SALESMAN', 'ANALYST');
+Use code with caution.
+19. Display the names of employees whose name starts with alphabet S:sql
+SELECT ename FROM emp WHERE ename LIKE 'S%';
+Use code with caution.
+20. Display the Employee names for employees whose name ends with alphabet S:sql
+SELECT ename FROM emp WHERE ename LIKE '%S';
+Use code with caution.
+21. Display the names of employees whose names have second alphabet A in their names:sql
+SELECT ename FROM emp WHERE ename LIKE '_A%';
+Use code with caution.
+22. Select the names of the employee whose name is exactly five characters in length:sql
+SELECT ename FROM emp WHERE LENGTH(ename) = 5;
+-- Or: SELECT ename FROM emp WHERE ename LIKE '_____';
+Use code with caution.
+23. Display the names of the employee who are not working as MANAGERS:sql
+SELECT ename FROM emp WHERE job <> 'MANAGER';
+Use code with caution.
+24. Display the names of the employee who are not working as SALESMAN OR CLERK OR ANALYST:sql
+SELECT ename FROM emp WHERE job NOT IN ('SALESMAN', 'CLERK', 'ANALYST');
+Use code with caution.
+25. Display all rows from emp table. The system should wait after every screen full of information: (SQL*Plus command)sql
+SET PAUSE ON;
+SET PAUSE 'Press Enter to continue...';
+SELECT * FROM emp;
+Use code with caution.
+
+Aggregate Functions, Sorting & Grouping (26–50)
+
+26. Display the total number of employees working in the company:sql
+SELECT COUNT(*) FROM emp;
+Use code with caution.
+27. Display the total salary being paid to all employees:sql
+SELECT SUM(sal) FROM emp;
+Use code with caution.
+28. Display the maximum salary from emp table:sql
+SELECT MAX(sal) FROM emp;
+Use code with caution.
+29. Display the minimum salary from emp table:sql
+SELECT MIN(sal) FROM emp;
+Use code with caution.
+30. Display the average salary from emp table:sql
+SELECT AVG(sal) FROM emp;
+Use code with caution.
+31. Display the maximum salary being paid to CLERK:sql
+SELECT MAX(sal) FROM emp WHERE job = 'CLERK';
+Use code with caution.
+32. Display the maximum salary being paid to department number 20:sql
+SELECT MAX(sal) FROM emp WHERE deptno = 20;
+Use code with caution.
+33. Display the minimum salary being paid to any SALESMAN:sql
+SELECT MIN(sal) FROM emp WHERE job = 'SALESMAN';
+Use code with caution.
+34. Display the average salary drawn by MANAGERS:sql
+SELECT AVG(sal) FROM emp WHERE job = 'MANAGER';
+Use code with caution.
+35. Display the total salary drawn by ANALYST working in department number 40:sql
+SELECT SUM(sal) FROM emp WHERE job = 'ANALYST' AND deptno = 40;
+Use code with caution.
+36. Display the names of the employees in order of salary (lowest salary first):sql
+SELECT ename FROM emp ORDER BY sal ASC;
+Use code with caution.
+37. Display the names of the employees in descending order of salary:sql
+SELECT ename FROM emp ORDER BY sal DESC;
+Use code with caution.
+38. Display the names of the employees in order of employee name:sql
+SELECT ename FROM emp ORDER BY ename ASC;
+Use code with caution.
+39. Display empno, ename, deptno, sal; sort first by name, within name by deptno, and within deptno by sal:sql
+SELECT empno, ename, deptno, sal FROM emp ORDER BY ename, deptno, sal;
+Use code with caution.
+40. Display the name of the employee along with their annual salary (sal*12), highest annual salary first:sql
+SELECT ename, sal * 12 AS annual_sal FROM emp ORDER BY annual_sal DESC;
+Use code with caution.
+41. Display name, salary, hra (15%), da (10%), pf (5%), and total salary ((sal+hra+da)-pf) ordered by total salary:sql
+SELECT ename, sal, 
+       sal * 0.15 AS hra, 
+       sal * 0.10 AS da, 
+       sal * 0.05 AS pf, 
+       (sal + (sal * 0.15) + (sal * 0.10)) - (sal * 0.05) AS total_sal
+FROM emp
+ORDER BY total_sal;
+Use code with caution.
+42. Display department numbers and total number of employees working in each department:sql
+SELECT deptno, COUNT(*) FROM emp GROUP BY deptno;
+Use code with caution.
+43. Display the various jobs and total number of employees within each job group:sql
+SELECT job, COUNT(*) FROM emp GROUP BY job;
+Use code with caution.
+44. Display the department numbers and total salary for each department:sql
+SELECT deptno, SUM(sal) FROM emp GROUP BY deptno;
+Use code with caution.
+45. Display the department numbers and max salary for each department:sql
+SELECT deptno, MAX(sal) FROM emp GROUP BY deptno;
+Use code with caution.
+46. Display the various jobs and total salary for each job:sql
+SELECT job, SUM(sal) FROM emp GROUP BY job;
+Use code with caution.
+47. Display the various jobs and minimum/total salary for each job: (Duplicate of 46 in prompt; here is min salary as well)sql
+SELECT job, MIN(sal) FROM emp GROUP BY job;
+Use code with caution.
+48. Display the department numbers with more than three employees in each dept:sql
+SELECT deptno FROM emp GROUP BY deptno HAVING COUNT(*) > 3;
+Use code with caution.
+49. Display the various jobs along with total salary for each job where total salary is greater than 40000:sql
+SELECT job, SUM(sal) FROM emp GROUP BY job HAVING SUM(sal) > 40000;
+Use code with caution.
+50. Display the various jobs along with total number of employees in each job where count > 3:sql
+SELECT job, COUNT(*) FROM emp GROUP BY job HAVING COUNT(*) > 3;
+Use code with caution.
+
+Subqueries & Character Functions (51–75)
+
+51. Display the name of the employee who earns highest salary:sql
+SELECT ename FROM emp WHERE sal = (SELECT MAX(sal) FROM emp);
+Use code with caution.
+52. Display the employee number and name for employee working as clerk and earning highest salary among clerks:sql
+SELECT empno, ename FROM emp 
+WHERE job = 'CLERK' AND sal = (SELECT MAX(sal) FROM emp WHERE job = 'CLERK');
+Use code with caution.
+53. Display the names of salesman who earns a salary more than the highest salary of any clerk:sql
+SELECT ename FROM emp 
+WHERE job = 'SALESMAN' AND sal > (SELECT MAX(sal) FROM emp WHERE job = 'CLERK');
+Use code with caution.
+54. a) Display the names of clerks who earn a salary more than the lowest salary of any salesman:sql
+SELECT ename FROM emp 
+WHERE job = 'CLERK' AND sal > (SELECT MIN(sal) FROM emp WHERE job = 'SALESMAN');
+Use code with caution.
+b) Display the names of employees who earn a salary more than that of Jones or greater than that of Scott:sql
+SELECT ename FROM emp 
+WHERE sal > (SELECT sal FROM emp WHERE ename = 'JONES') 
+   OR sal > (SELECT sal FROM emp WHERE ename = 'SCOTT');
+Use code with caution.
+55. Display the names of the employees who earn highest salary in their respective departments:sql
+SELECT ename, deptno, sal FROM emp e 
+WHERE sal = (SELECT MAX(sal) FROM emp WHERE deptno = e.deptno);
+Use code with caution.
+56. Display the names of the employees who earn highest salaries in their respective job groups:sql
+SELECT ename, job, sal FROM emp e 
+WHERE sal = (SELECT MAX(sal) FROM emp WHERE job = e.job);
+Use code with caution.
+57. Display the employee names who are working in accounting department:sql
+SELECT ename FROM emp WHERE deptno = (SELECT deptno FROM dept WHERE dname = 'ACCOUNTING');
+Use code with caution.
+58. Display the employee names who are working in Chicago:sql
+SELECT ename FROM emp WHERE deptno = (SELECT deptno FROM dept WHERE loc = 'CHICAGO');
+Use code with caution.
+59. Display the Job groups having total salary greater than the maximum salary for managers:sql
+SELECT job, SUM(sal) FROM emp GROUP BY job 
+HAVING SUM(sal) > (SELECT MAX(sal) FROM emp WHERE job = 'MANAGER');
+Use code with caution.
+60. Display the names of employees from department number 10 with salary greater than that of any employee working in other department:sql
+SELECT ename FROM emp 
+WHERE deptno = 10 AND sal > ANY (SELECT sal FROM emp WHERE deptno <> 10);
+Use code with caution.
+61. Display the names of the employees from department number 10 with salary greater than that of all employees working in other departments:sql
+SELECT ename FROM emp 
+WHERE deptno = 10 AND sal > ALL (SELECT sal FROM emp WHERE deptno <> 10);
+Use code with caution.
+62. Display the names of the employees in Uppercase:sql
+SELECT UPPER(ename) FROM emp;
+Use code with caution.
+63. Display the names of the employees in Lowercase:sql
+SELECT LOWER(ename) FROM emp;
+Use code with caution.
+64. Display the names of the employees in Propercase:sql
+SELECT INITCAP(ename) FROM emp;
+Use code with caution.
+65. Display the length of your name using appropriate function:sql
+SELECT LENGTH('Nagendra') FROM dual;
+Use code with caution.
+66. Display the length of all the employee names:sql
+SELECT ename, LENGTH(ename) FROM emp;
+Use code with caution.
+67. Select name of the employee concatenated with employee number:sql
+SELECT ename || ' - ' || empno FROM emp;
+-- Or: SELECT CONCAT(ename, empno) FROM emp;
+Use code with caution.
+68. Extract 3 characters starting from 2nd character from 'Oracle' (or 'ac' starting at 3rd for 2 chars):sql
+SELECT SUBSTR('Oracle', 2, 3) FROM dual; -- Returns 'rac' (Use SUBSTR('Oracle', 3, 2) for 'ac')
+Use code with caution.
+69. Find the first occurrence of character 'a' from 'Computer Maintenance Corporation':sql
+SELECT INSTR('Computer Maintenance Corporation', 'a') FROM dual;
+Use code with caution.
+70. Replace every occurrence of alphabet A with B in the string Allens (use translate function):sql
+SELECT TRANSLATE('Allens', 'A', 'B') FROM dual;
+Use code with caution.
+71. Display the information from emp table; where job manager is found it should be displayed as boss (Use replace function):sql
+SELECT empno, ename, REPLACE(job, 'MANAGER', 'BOSS') AS job FROM emp;
+Use code with caution.
+72. Display empno, ename, deptno from emp table; instead of department numbers display the related department name (Use decode function):sql
+SELECT empno, ename, 
+       DECODE(deptno, 10, 'ACCOUNTING', 20, 'RESEARCH', 30, 'SALES', 40, 'OPERATIONS', 'UNKNOWN') AS dname 
+FROM emp;
+Use code with caution.
+73. Display your age in days:sql
+SELECT ROUND(SYSDATE - TO_DATE('08-JUN-1994', 'DD-MON-YYYY')) AS age_in_days FROM dual;
+Use code with caution.
+74. Display your age in months:sql
+SELECT ROUND(MONTHS_BETWEEN(SYSDATE, TO_DATE('08-JUN-1994', 'DD-MON-YYYY'))) AS age_in_months FROM dual;
+Use code with caution.
+75. Display the current date as 15th August Friday Nineteen Ninety Seven:sql
+SELECT TO_CHAR(SYSDATE, 'fmDDth Month Day Year') FROM dual;
+Use code with caution.
+
+Date Functions, Set Operators, Joins & DML (76–100)
+
+76. Display output for each row from emp table: scott has joined the company on wednesday 13th August nineteen ninety:sql
+SELECT LOWER(ename) || ' has joined the company on ' || TO_CHAR(hiredate, 'fmday DDth Month year') FROM emp;
+Use code with caution.
+77. Find the date for nearest Saturday after current date:sql
+SELECT NEXT_DAY(SYSDATE, 'SATURDAY') FROM dual;
+Use code with caution.
+78. Display current time:sql
+SELECT TO_CHAR(SYSDATE, 'HH24:MI:SS') FROM dual;
+Use code with caution.
+79. Display the date three months before the current date:sql
+SELECT ADD_MONTHS(SYSDATE, -3) FROM dual;
+Use code with caution.
+80. Display the common jobs from department number 10 and 20:sql
+SELECT job FROM emp WHERE deptno = 10
+INTERSECT
+SELECT job FROM emp WHERE deptno = 20;
+Use code with caution.
+81. Display the jobs found in department 10 and 20; eliminate duplicate jobs:sql
+SELECT job FROM emp WHERE deptno = 10
+UNION
+SELECT job FROM emp WHERE deptno = 20;
+Use code with caution.
+82. Display the jobs which are unique to department 10:sql
+SELECT job FROM emp WHERE deptno = 10
+MINUS
+SELECT job FROM emp WHERE deptno <> 10;
+Use code with caution.
+83. (Note: Question 83 was skipped in your numbering; standard Q83 is: Display details of those who do not have any person working under them)sql
+SELECT * FROM emp WHERE empno NOT IN (SELECT DISTINCT mgr FROM emp WHERE mgr IS NOT NULL);
+Use code with caution.
+84. Display the details of those employees who are in sales department and grade is 3:sql
+SELECT e.* 
+FROM emp e 
+JOIN dept d ON e.deptno = d.deptno 
+JOIN salgrade s ON e.sal BETWEEN s.losal AND s.hisal
+WHERE d.dname = 'SALES' AND s.grade = 3;
+Use code with caution.
+85. Display manager names and non-manager names:
+	• i) Display the managers' names:sql
+SELECT ename FROM emp WHERE empno IN (SELECT DISTINCT mgr FROM emp WHERE mgr IS NOT NULL);
+Use code with caution.
+	• ii) Display those who are not managers:sql
+SELECT ename FROM emp WHERE empno NOT IN (SELECT DISTINCT mgr FROM emp WHERE mgr IS NOT NULL);
+Use code with caution.
+86. Display those employees whose name contains not less than 4 characters:sql
+SELECT ename FROM emp WHERE LENGTH(ename) >= 4;
+Use code with caution.
+87. Display those departments whose name starts with "S" while the location name ends with "K":sql
+SELECT dname, loc FROM dept WHERE dname LIKE 'S%' AND loc LIKE '%K';
+Use code with caution.
+88. Display those employees whose manager name is JONES:sql
+SELECT ename FROM emp WHERE mgr = (SELECT empno FROM emp WHERE ename = 'JONES');
+Use code with caution.
+89. Display those employees whose salary is more than 3000 after giving 20% increment:sql
+SELECT ename, sal, sal * 1.20 AS incremented_sal FROM emp WHERE (sal * 1.20) > 3000;
+Use code with caution.
+90. Display all employees with their dept names:sql
+SELECT e.ename, d.dname 
+FROM emp e 
+LEFT JOIN dept d ON e.deptno = d.deptno;
+Use code with caution.
+91. Display ename who are working in sales dept:sql
+SELECT e.ename 
+FROM emp e 
+JOIN dept d ON e.deptno = d.deptno 
+WHERE d.dname = 'SALES';
+Use code with caution.
+92. Display employee name, deptname, salary and comm for those with sal between 2000 to 5000 while location is Chicago:sql
+SELECT e.ename, d.dname, e.sal, e.comm 
+FROM emp e 
+JOIN dept d ON e.deptno = d.deptno 
+WHERE e.sal BETWEEN 2000 AND 5000 AND d.loc = 'CHICAGO';
+Use code with caution.
+93. Display those employees whose salary is greater than their manager's salary:sql
+SELECT e.ename 
+FROM emp e 
+JOIN emp m ON e.mgr = m.empno 
+WHERE e.sal > m.sal;
+Use code with caution.
+94. Display those employees who are working in the same dept where their manager works:sql
+SELECT e.ename 
+FROM emp e 
+JOIN emp m ON e.mgr = m.empno 
+WHERE e.deptno = m.deptno;
+Use code with caution.
+95. Display those employees who are not working under any manager:sql
+SELECT ename FROM emp WHERE mgr IS NULL;
+Use code with caution.
+96. Display grade and employee name for dept no 10 or 30, where grade is not 4 and joined before 31-DEC-82:sql
+SELECT s.grade, e.ename 
+FROM emp e 
+JOIN salgrade s ON e.sal BETWEEN s.losal AND s.hisal
+WHERE e.deptno IN (10, 30) 
+  AND s.grade <> 4 
+  AND e.hiredate < '31-DEC-1982';
+Use code with caution.
+97. Update the salary of each employee by 10% increment who are not eligible for commission:sql
+UPDATE emp SET sal = sal * 1.10 WHERE comm IS NULL OR comm = 0;
+Use code with caution.
+98. Select those employees who joined the company before 31-DEC-82 while their dept location is New York or Chicago:sql
+SELECT e.* 
+FROM emp e 
+JOIN dept d ON e.deptno = d.deptno 
+WHERE e.hiredate < '31-DEC-1982' 
+  AND d.loc IN ('NEW YORK', 'CHICAGO');
+Use code with caution.
+99. Display employee name, job, department, location for all who are working as MANAGER:sql
+SELECT e.ename, e.job, d.dname, d.loc 
+FROM emp e 
+JOIN dept d ON e.deptno = d.deptno 
+WHERE e.job = 'MANAGER';
+Use code with caution.
+100. Display those employees whose manager name is JONES (and also display their manager name):sql
+SELECT e.ename AS employee_name, m.ename AS manager_name 
+FROM emp e 
+JOIN emp m ON e.mgr = m.empno 
+WHERE m.ename = 'JONES';
